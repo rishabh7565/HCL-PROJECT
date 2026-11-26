@@ -1,0 +1,4 @@
+warehouse_id,warehouse_name,region,city
+WH-NORTH,North Distribution Hub,Midwest,Chicago
+WH-SOUTH,South Fulfillment Center,South,Dallas
+WH-WEST,West Coast Receiving,West,Phoenix

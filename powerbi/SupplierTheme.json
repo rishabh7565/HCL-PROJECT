@@ -1,0 +1,18 @@
+{
+  "name": "Supplier Delivery Performance Theme",
+  "dataColors": [
+    "#0F4C81",
+    "#059669",
+    "#0284C7",
+    "#F59E0B",
+    "#DC2626",
+    "#64748B",
+    "#7C3AED"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#0F4C81",
+  "good": "#059669",
+  "neutral": "#F59E0B",
+  "bad": "#DC2626"
+}

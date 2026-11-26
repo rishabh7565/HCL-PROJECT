@@ -1,0 +1,27 @@
+{
+  "reference_date": "2026-01-15",
+  "raw_row_count": 469,
+  "supplier_name_standardizations": 93,
+  "duplicate_po_lines_removed": 15,
+  "dates_reformatted": {
+    "order_date": 143,
+    "promised_date": 147,
+    "actual_delivery_date": 140
+  },
+  "quarantined_rows": 4,
+  "quarantine_breakdown": {
+    "actual_before_order_date": 2,
+    "invalid_quantities": 2
+  },
+  "cleaned_total_po_lines": 450,
+  "due_po_lines_evaluated": 435,
+  "open_future_po_lines_excluded": 15,
+  "edge_case_counts_due": {
+    "early_deliveries": 106,
+    "early_gt5_days_congestion": 15,
+    "missing_delivery_date_overdue": 21,
+    "partial_shipments": 41,
+    "on_time_but_partial": 32,
+    "over_deliveries": 7
+  }
+}

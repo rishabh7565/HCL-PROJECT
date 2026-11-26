@@ -1,0 +1,6 @@
+supplier_id,supplier_name,region,category_focus,contract_tier,sla_lead_time_days
+SUP-001,Apex Industrial Ltd,Midwest,Fasteners & Hardware,Strategic,10
+SUP-002,Nova Components Inc,West,Precision Electronics,Preferred,14
+SUP-003,Meridian Logistics Supply,South,Packaging & Crates,Standard,7
+SUP-004,Crestline Metals Co,Northeast,Raw Alloys & Sheet,Standard,12
+SUP-005,Zenith Hydraulics Corp,Midwest,Valves & Actuators,Probation,15

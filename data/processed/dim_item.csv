@@ -1,0 +1,11 @@
+item_id,sku_code,item_name,item_category,standard_unit_cost
+ITM-101,SKU-FST-01,M8 Hex Stainless Bolt Box,Fasteners & Hardware,45.0
+ITM-102,SKU-FST-02,Lock Washer Assembly Pack,Fasteners & Hardware,28.5
+ITM-201,SKU-ELC-01,24V Industrial Relay Module,Precision Electronics,112.0
+ITM-202,SKU-ELC-02,Optical Proximity Sensor,Precision Electronics,165.0
+ITM-301,SKU-PKG-01,Heavy-Duty Corrugated Pallet Box,Packaging & Crates,32.0
+ITM-302,SKU-PKG-02,Heat-Treated Export Crate,Packaging & Crates,78.0
+ITM-401,SKU-MET-01,6061 Aluminum Sheet 4x8,Raw Alloys & Sheet,240.0
+ITM-402,SKU-MET-02,304 Stainless Bar Stock,Raw Alloys & Sheet,195.0
+ITM-501,SKU-HYD-01,Proportional Solenoid Valve,Valves & Actuators,310.0
+ITM-502,SKU-HYD-02,Pneumatic Rotary Actuator,Valves & Actuators,275.0

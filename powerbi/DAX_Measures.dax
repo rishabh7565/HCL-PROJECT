@@ -1,0 +1,138 @@
+// ============================================================================
+// DAX_Measures.dax
+// Complete Power BI DAX Measure Library for Supplier Delivery Performance
+// Paste into a dedicated "_Measures" table in Power BI Desktop
+// ============================================================================
+
+// --- Core Volume Measures ---
+Due PO Lines =
+CALCULATE(
+    COUNTROWS(fact_purchase_orders),
+    fact_purchase_orders[is_due_for_eval] = 1
+)
+
+Open Future PO Lines =
+CALCULATE(
+    COUNTROWS(fact_purchase_orders),
+    fact_purchase_orders[is_due_for_eval] = 0
+)
+
+Total Order Value (Due) =
+CALCULATE(
+    SUM(fact_purchase_orders[order_value]),
+    fact_purchase_orders[is_due_for_eval] = 1
+)
+
+At-Risk Order Value =
+CALCULATE(
+    SUM(fact_purchase_orders[order_value]),
+    fact_purchase_orders[is_due_for_eval] = 1,
+    fact_purchase_orders[is_otif] = 0
+)
+
+// --- Primary Delivery KPIs ---
+On-Time Rate % =
+VAR DueCount = [Due PO Lines]
+VAR OnTimeCount =
+    CALCULATE(
+        SUM(fact_purchase_orders[is_on_time]),
+        fact_purchase_orders[is_due_for_eval] = 1
+    )
+RETURN
+    DIVIDE(OnTimeCount, DueCount, 0) * 100
+
+In-Full Rate % =
+VAR DueCount = [Due PO Lines]
+VAR InFullCount =
+    CALCULATE(
+        SUM(fact_purchase_orders[is_in_full]),
+        fact_purchase_orders[is_due_for_eval] = 1
+    )
+RETURN
+    DIVIDE(InFullCount, DueCount, 0) * 100
+
+OTIF Rate % =
+VAR DueCount = [Due PO Lines]
+VAR OtifCount =
+    CALCULATE(
+        SUM(fact_purchase_orders[is_otif]),
+        fact_purchase_orders[is_due_for_eval] = 1
+    )
+RETURN
+    DIVIDE(OtifCount, DueCount, 0) * 100
+
+Fill Rate % =
+VAR CappedDeliv =
+    CALCULATE(
+        SUM(fact_purchase_orders[capped_qty_delivered]),
+        fact_purchase_orders[is_due_for_eval] = 1
+    )
+VAR OrderedQty =
+    CALCULATE(
+        SUM(fact_purchase_orders[qty_ordered]),
+        fact_purchase_orders[is_due_for_eval] = 1
+    )
+RETURN
+    DIVIDE(CappedDeliv, OrderedQty, 0) * 100
+
+// --- Edge-Case Diagnostic KPIs ---
+Early Delivery Rate % =
+DIVIDE(
+    CALCULATE(SUM(fact_purchase_orders[is_early]), fact_purchase_orders[is_due_for_eval] = 1),
+    [Due PO Lines],
+    0
+) * 100
+
+Partial Shipment Rate % =
+DIVIDE(
+    CALCULATE(SUM(fact_purchase_orders[is_partial]), fact_purchase_orders[is_due_for_eval] = 1),
+    [Due PO Lines],
+    0
+) * 100
+
+Missing Delivery Date Rate % =
+DIVIDE(
+    CALCULATE(SUM(fact_purchase_orders[is_missing_delivery_date]), fact_purchase_orders[is_due_for_eval] = 1),
+    [Due PO Lines],
+    0
+) * 100
+
+Avg Days Variance =
+CALCULATE(
+    AVERAGE(fact_purchase_orders[days_variance]),
+    fact_purchase_orders[is_due_for_eval] = 1,
+    fact_purchase_orders[is_missing_delivery_date] = 0
+)
+
+// --- Composite Score & Supplier Ranking ---
+Composite Supplier Score =
+VAR OtifPct = ROUND([OTIF Rate %], 2)
+VAR OnTimePct = ROUND([On-Time Rate %], 2)
+VAR FillPct = ROUND([Fill Rate %], 2)
+RETURN
+    ROUND(0.50 * OtifPct + 0.25 * OnTimePct + 0.25 * FillPct, 2)
+
+Supplier Rank =
+IF(
+    HASONEVALUE(dim_supplier[supplier_name]),
+    RANKX(
+        ALL(dim_supplier[supplier_name]),
+        [Composite Supplier Score],
+        ,
+        DESC,
+        DENSE
+    ),
+    BLANK()
+)
+
+Performance Tier =
+VAR Score = [Composite Supplier Score]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK(Score), BLANK(),
+        Score >= 85.0, "Tier 1 - Strategic",
+        Score >= 75.0, "Tier 2 - Preferred",
+        Score >= 65.0, "Tier 3 - Conditional",
+        "Tier 4 - At-Risk"
+    )
