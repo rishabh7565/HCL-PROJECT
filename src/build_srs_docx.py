@@ -28,7 +28,7 @@ def add_styled_table(doc: Document, headers: list[str], rows: list[list[str]]) -
                     r.font.size = Pt(8.5)
 
 
-def build_srs_docx(project_root: Path, github_url: str = "https://github.com/<your-github-username>/supplier-delivery-performance-dashboard") -> Path:
+def build_srs_docx(project_root: Path, github_url: str = "https://github.com/rishabh7565/HCL-PROJECT") -> Path:
     sc = pd.read_csv(project_root / "outputs" / "supplier_scorecard_python.csv")
     doc = Document()
 

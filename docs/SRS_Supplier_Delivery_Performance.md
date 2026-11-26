@@ -6,7 +6,7 @@
 | **Project ID & Title** | #26 — Supplier Delivery Performance Dashboard |
 | **Domain** | Operations, IT and Supply Chain |
 | **Submission Format** | HCL Tech Project Submission |
-| **GitHub Repository** | `https://github.com/<your-github-username>/supplier-delivery-performance-dashboard` *(Update handle after `git push`)* |
+| **GitHub Repository** | https://github.com/rishabh7565/HCL-PROJECT (`https://github.com/rishabh7565/HCL-PROJECT.git`) |
 | **Evaluation Cut-off Date** | `2026-01-15` (FY 2025 Purchase Order Dataset) |
 | **Primary Stack** | Python 3.14 (Pandas, NumPy, Matplotlib), Oracle SQL (DDL, Load, Views, Queries), Power BI (DAX, Power Query M) + Interactive HTML Mirror |
 
@@ -100,4 +100,4 @@ The star schema separates transactional PO line facts from conformed master dime
 | Insights Summary | [`reports/insights_summary.md`](../reports/insights_summary.md) |
 | PowerPoint Presentation | [`presentation/Supplier_Delivery_Performance_Presentation.pptx`](../presentation/Supplier_Delivery_Performance_Presentation.pptx) |
 | Demo Video Walkthrough & Script | [`reports/figures/dashboard_walkthrough.gif`](../reports/figures/dashboard_walkthrough.gif), [`docs/demo_video_script.md`](demo_video_script.md) |
-| README & GitHub Repository | [`README.md`](../README.md) — `https://github.com/<your-github-username>/supplier-delivery-performance-dashboard` |
+| README & GitHub Repository | [`README.md`](../README.md) — https://github.com/rishabh7565/HCL-PROJECT |
