@@ -1,5 +1,7 @@
 # Supplier Delivery Performance Dashboard (Project #26)
 
+[![Automated checks](https://github.com/rishabh7565/HCL-PROJECT/actions/workflows/scorecard.yml/badge.svg?branch=main)](https://github.com/rishabh7565/HCL-PROJECT/actions/workflows/scorecard.yml) · [Contribute](CONTRIBUTING.md) · [Open the interactive scorecard](https://rishabh7565.github.io/suppliers/)
+
 An end-to-end **Operations, IT & Supply Chain** analytics project measuring supplier **On-Time In-Full (OTIF)** reliability, diagnosing delivery edge cases (**early deliveries**, **missing delivery dates**, **partial shipments**), and ranking **5 strategic suppliers** across **Python**, **Oracle SQL**, and **Power BI**.
 
 ## Delivery walkthrough
@@ -103,3 +105,20 @@ supplier-delivery-performance-dashboard/
 4. **Open the Interactive Dashboard or Build the `.pbix` File:**
    - Open `dashboard/index.html` in any browser to test slicers, supplier drill-down, and PO exception filtering immediately.
    - Follow `powerbi/POWERBI_BUILD_GUIDE.md` in **Power BI Desktop** using `powerbi/PowerQuery_M_Transformations.pq` and `powerbi/DAX_Measures.dax` to save `SupplierDeliveryPerformance.pbix`.
+
+## How the data moves
+
+```mermaid
+flowchart TD
+  A[Purchase order lines] --> B[Python cleaning]
+  B --> C[Processed facts and dimensions]
+  C --> D[HTML and Plotly]
+  C --> E[Power BI]
+  C --> F[SQL score checks]
+```
+
+The portfolio hosts a static snapshot. Rebuild the report when the source data changes.
+
+## Automated checks
+
+Open the [latest workflow](https://github.com/rishabh7565/HCL-PROJECT/actions/workflows/scorecard.yml) and expand the test steps for coverage summaries. Coverage measures the code exercised by the tests. It does not guarantee correctness. Dependabot checks dependencies weekly. Review changes before merging.
