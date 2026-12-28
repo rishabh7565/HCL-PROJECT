@@ -2,6 +2,14 @@
 
 An end-to-end **Operations, IT & Supply Chain** analytics project measuring supplier **On-Time In-Full (OTIF)** reliability, diagnosing delivery edge cases (**early deliveries**, **missing delivery dates**, **partial shipments**), and ranking **5 strategic suppliers** across **Python**, **Oracle SQL**, and **Power BI**.
 
+## Delivery walkthrough
+
+[<img src="docs/demo/preview.jpg" width="600" alt="Compare partial and full deliveries, filter by supplier and reset the dashboard">](https://raw.githubusercontent.com/rishabh7565/HCL-PROJECT/main/docs/demo/walkthrough.mp4)
+
+**[▶ Watch the 17-second demo](https://raw.githubusercontent.com/rishabh7565/HCL-PROJECT/main/docs/demo/walkthrough.mp4)** · [Changelog](CHANGELOG.md)
+
+Compare partial and full deliveries, filter by supplier and reset the dashboard. The recording uses sample data.
+
 ---
 
 ## Verified 5-Supplier Scorecard Summary
