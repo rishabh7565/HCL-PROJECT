@@ -43,6 +43,10 @@
   .t3 { background: #FEF3C7; color: #92400E; }
   .t4 { background: #FEE2E2; color: #991B1B; }
   .table-wrap { max-height: 320px; overflow: auto; }
+  .example { margin: 12px 0; padding: 14px; background: #eff6ff; border-radius: 8px; }
+  .example summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+  .example input { display: block; width: min(100%, 340px); margin: 12px 0; accent-color: var(--navy); }
+  .example output { display: block; line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -85,6 +89,14 @@
 
   <div class="panel">
     <h2>5-Supplier Ranking Scorecard <span class="hint">Click any supplier row to drill down across all charts & PO lines</span></h2>
+    <details class="example" id="shipment">
+      <summary>Why can an on-time shipment miss its target?</summary>
+      <p>One sample order, 100 units due today. Move the slider to see how quantity affects the score. The example leaves the supplier rankings unchanged.</p>
+      <label for="units">Units delivered on time</label>
+      <input type="range" id="units" min="1" max="100" value="80">
+      <output for="units" id="result" aria-live="polite"></output>
+      <p>The ranking gives 50% weight to on-time in-full (OTIF), 25% to on-time delivery and 25% to fill rate. Even one missing unit loses the OTIF credit for this order.</p>
+    </details>
     <div style="overflow-x:auto;">
       <table id="scorecardTable">
         <thead>
@@ -158,7 +170,23 @@ uniq(RAW_DATA.map(d => d.quarter)).forEach(v => fQtr.add(new Option(v, v)));
 uniq(RAW_DATA.map(d => d.delivery_status)).forEach(v => fSt.add(new Option(v, v)));
 
 [fSup, fWh, fCat, fQtr, fSt].forEach(el => el.addEventListener('change', renderAll));
+const units = document.getElementById('units');
+function explainDelivery() {
+  const delivered = units.valueAsNumber;
+  const full = delivered === 100;
+  const score = (full ? 50 : 0) + 25 + delivered * 0.25;
+  const reason = full ? 'All units arrived on time.' : (100 - delivered) + ' short of the order quantity.';
+  document.getElementById('result').textContent =
+    delivered + ' of 100 delivered · Fill ' + delivered + '% · On time: Yes · In full: ' +
+    (full ? 'Yes' : 'No') + ' · OTIF: ' + (full ? 'Pass' : 'Fail') +
+    ' · Score for this order: ' + score.toFixed(2) + '/100. ' + reason;
+}
+units.addEventListener('input', explainDelivery);
+explainDelivery();
+
 document.getElementById('btnReset').addEventListener('click', () => {
+  units.value = units.defaultValue;
+  explainDelivery();
   [fSup, fWh, fCat, fQtr, fSt].forEach(el => el.value = 'ALL');
   renderAll();
 });
